@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اعرض عقارك</title>
+<meta name="description" content="عندك أرض أو شقة أو بيت للبيع؟ اكتب بيانات العقار وأضف الصور، ونراجعه قبل ظهوره على الموقع.">
+<meta name="theme-color" content="#0b6b70">
+<!--og--><meta property="og:title" content="اعرض عقارك للبيع مجاناً"><meta property="og:description" content="اكتب بيانات العقار وارفع الصور من الموبايل، ورقمك مش بيظهر للزوار."><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="عقار قنا"><meta property="og:url" content="https://aqar.mosastore.online/sell/"><meta property="og:image" content="https://aqar.mosastore.online/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!--robots-->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="inner">
+<header class="top band"><a class="logo" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 4 16v21h32V16z" fill="#fff"/><path d="M15 37V25a5 5 0 0 1 10 0v12z" fill="#0b6b70"/><circle cx="20" cy="14.500" r="2.500" fill="#d2523a"/></svg><b data-name>&nbsp;</b></a><a class="back" href="../">العقارات المعروضة</a></header>
+<main class="band sell" id="page">
+  <h1>اعرض عقارك للبيع</h1>
+  <p class="lead">اكتب البيانات وأضف الصور. نراجع العقار أولاً، وبعدها يظهر على الموقع.</p>
+  <form id="sell" novalidate>
+    <fieldset id="all" disabled>
+      <h2>العقار</h2>
+      <div class="pair">
+        <label>نوع العقار<select id="type"><option value="">جارٍ التحميل</option></select></label>
+        <label>المدينة<select id="city"><option value="">جارٍ التحميل</option></select></label>
+        <label>المنطقة<select id="area"><option value="">اختر المدينة أولاً</option></select></label>
+        <label id="newAreaBox" hidden>اسم المنطقة<input id="newArea" type="text" maxlength="60"></label>
+      </div>
+      <div class="pair" id="sizes"></div>
+      <div class="pair">
+        <label>السعر المطلوب (اختياري)<span class="money"><input id="price" type="text" inputmode="numeric" data-money><i data-cur>جنيه</i></span></label>
+        <label>أقرب علامة أو شارع (اختياري)<input id="address" type="text" maxlength="120"></label>
+      </div>
+      <details id="more"><summary>تفاصيل أكثر (اختياري)</summary>
+        <div class="pair">
+          <label data-f="floor">الدور<select id="floor"></select></label>
+          <label data-f="finishing">التشطيب<select id="finishing"></select></label>
+          <label data-f="floor">عدد الغرف<input id="rooms" type="text" inputmode="numeric"></label>
+          <label data-f="floor">عدد الحمامات<input id="baths" type="text" inputmode="numeric"></label>
+          <label data-f="street">عرض الشارع<span class="money"><input id="street" type="text" inputmode="numeric"><i>م</i></span></label>
+        </div>
+        <div data-f="views"><b>الفيو</b><div class="chips" id="views"></div></div>
+        <div><b>المرافق</b><div class="chips" id="facilities"></div></div>
+      </details>
+      <label>وصف العقار (اختياري)<textarea id="description" rows="4" maxlength="2000" placeholder="مثال: واجهة بحرية، قريبة من الموقف، والتقسيط ممكن"></textarea></label>
+
+      <h2>الصور</h2>
+      <p class="hint">حتى 5 صور. العقار بصوره يلفت نظر المشتري أكثر.</p>
+      <div class="shots" id="shots"></div>
+      <label class="btn ghost" id="addShots">إضافة صور<input id="files" type="file" accept="image/*" multiple></label>
+
+      <h2>للتواصل معك</h2>
+      <p class="hint">الاسم والرقم لا يظهران على الموقع. المشتري يتواصل معنا، ونحن نتواصل معك.</p>
+      <div class="pair">
+        <label>الاسم<input id="name" type="text" maxlength="60" autocomplete="name"></label>
+        <label>رقم الموبايل<input id="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" placeholder="01012345678"></label>
+        <label>أنت<select id="role"><option value="مالك">مالك العقار</option><option value="وسيط">وسيط أو مكتب</option></select></label>
+      </div>
+      <label class="trap" aria-hidden="true">Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="agree"><span>لي حق عرض هذا العقار للبيع، وأوافق على نشر بياناته وصوره، وحفظ اسمي ورقمي للتواصل معي بشأنه.</span></label>
+      <p class="note" id="msg" role="alert"></p>
+      <div class="go"><button class="btn" id="send">إرسال العقار للمراجعة</button></div>
+    </fieldset>
+  </form>
+</main>
+<footer class="band"><b data-name></b><p>لحذف عقارك أو تعديله بعد الإرسال، تواصل معنا واذكر رقم الطلب.</p></footer>
+<script src="../assets/config.js"></script><script src="../assets/search.js"></script><script src="../assets/common.js"></script><script src="../assets/sell.js"></script>
+</body>
+</html>

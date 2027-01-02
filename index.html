@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عقارات للبيع</title>
+<meta name="description" content="ابحث في الأراضي والشقق والبيوت والعمارات والمزارع المعروضة للبيع حسب المدينة والمنطقة والسعر والمساحة.">
+<meta name="theme-color" content="#0b6b70">
+<!--og--><meta property="og:title" content="شقق وأراضي وبيوت للبيع في قنا والغردقة"><meta property="og:description" content="اختار المدينة والمنطقة والسعر، وشوف العقارات المعروضة للبيع في مكان واحد."><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="عقار قنا"><meta property="og:url" content="https://aqar.mosastore.online/"><meta property="og:image" content="https://aqar.mosastore.online/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!--robots-->
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/tajawal-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#results">انتقل إلى العقارات</a>
+<header class="hero">
+  <div class="top band"><a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 4 16v21h32V16z" fill="#fff"/><path d="M15 37V25a5 5 0 0 1 10 0v12z" fill="#0b6b70"/><circle cx="20" cy="14.500" r="2.500" fill="#d2523a"/></svg><b data-name>&nbsp;</b></a><a class="back" href="sell/">اعرض عقارك</a></div>
+  <div class="band intro"><h1 id="tagline">&nbsp;</h1>
+    <div class="find" role="search"><input id="q" form="search" type="search" enterkeyhint="search" aria-label="ابحث عن عقار" placeholder="مثال: شقة في الكوثر"><button class="btn" form="search">ابحث</button></div>
+    <p id="pick">أو اضغط على نوع العقار</p></div>
+  <svg class="hills" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V92l120-6 70-30 180-4 60 26 160 6 90-34 210-4 70 32 240 4v78z" fill="#2b8a8b"/><path d="M0 160v-34l200-10 130-22 220 24 190-18 160 22 300-16v54z" fill="#4aa3a0"/></svg>
+  <div class="street band" id="types" role="group" aria-labelledby="pick"></div>
+</header>
+<main>
+  <form class="search band" id="search" autocomplete="off">
+    <div class="row main-row">
+      <label>المدينة<select id="city"><option value="">كل المدن</option></select></label>
+      <label>المنطقة<select id="area" disabled><option value="">اختر المدينة أولاً</option></select></label>
+    </div>
+    <div class="row">
+      <fieldset class="price" id="price">
+        <legend>السعر</legend>
+        <label class="check all"><input type="checkbox" id="priceAll" checked> كل الأسعار</label>
+        <div class="pair">
+          <label>من<span class="money"><input id="priceMin" type="text" inputmode="numeric" aria-describedby="priceNote"><i data-cur></i></span></label>
+          <label>إلى<span class="money"><input id="priceMax" type="text" inputmode="numeric" aria-describedby="priceNote"><i data-cur></i></span></label>
+        </div>
+        <div class="slider" id="slider">
+          <div class="rail"><div class="fill" id="fill"></div></div>
+          <input type="range" id="sMin" min="0" max="1" value="0" step="1" aria-label="السعر من">
+          <input type="range" id="sMax" min="0" max="1" value="1" step="1" aria-label="السعر إلى">
+        </div>
+        <div class="ends"><span id="endMin"></span><span id="endMax"></span></div>
+        <p id="priceNote" class="note" role="status"></p>
+      </fieldset>
+      <fieldset class="size">
+        <legend id="sizeLabel">المساحة</legend>
+        <div class="pair">
+          <label>من<span class="money"><input id="sizeMin" type="text" inputmode="numeric"><i>م²</i></span></label>
+          <label>إلى<span class="money"><input id="sizeMax" type="text" inputmode="numeric"><i>م²</i></span></label>
+        </div>
+        <details id="more"><summary>خصائص أكثر</summary>
+          <div class="pair">
+            <label data-f="finishing">التشطيب<select id="finishing"><option value="">الكل</option></select></label>
+            <label data-f="floor">الدور<select id="floor"><option value="">الكل</option></select></label>
+            <label data-f="street">عرض الشارع من<span class="money"><input id="streetMin" type="text" inputmode="numeric"><i>م</i></span></label>
+          </div>
+          <div data-f="views"><b>الفيو</b><div class="chips" id="views"></div></div>
+          <div><b>المرافق</b><div class="chips" id="facilities"></div></div>
+        </details>
+      </fieldset>
+    </div>
+    <div class="go"><button class="btn" id="submit">بحث</button><button type="button" class="link" id="reset">مسح البحث</button></div>
+  </form>
+  <section class="band" id="results" aria-live="polite">
+    <p class="demo" id="demo" hidden>عقارات تجريبية لاختبار الموقع، وليست معروضة للبيع فعلياً.</p>
+    <div class="bar"><h2 id="count">جارٍ تحميل العقارات</h2>
+      <div class="tools"><label class="onoff"><input type="checkbox" role="switch" id="priced" form="search"><i aria-hidden="true"></i>عقارات بسعر فقط</label>
+      <label class="sort">ترتيب<select id="sort"><option value="new">الأحدث</option><option value="priceAsc">الأقل سعراً</option><option value="priceDesc">الأعلى سعراً</option><option value="sizeDesc">الأكبر مساحة</option></select></label></div></div>
+    <div class="active" id="active"></div>
+    <div class="cards" id="cards"></div>
+    <div class="go center"><button class="btn ghost" id="loadMore" hidden>عرض المزيد</button></div>
+  </section>
+</main>
+<!--areas--><nav class="around band" aria-label="تصفح حسب المنطقة"><h2>تصفح حسب المنطقة</h2><ul><li><a href="for-sale/hurghada/">عقارات الغردقة <small>(79)</small></a></li><li><a href="for-sale/hurghada/apartments/">شقق الغردقة <small>(39)</small></a></li><li><a href="for-sale/hurghada/land/">أراضي الغردقة <small>(26)</small></a></li><li><a href="for-sale/hurghada/studios/">استوديوهات الغردقة <small>(9)</small></a></li><li><a href="for-sale/hurghada/houses/">بيوت الغردقة <small>(5)</small></a></li><li><a href="for-sale/hurghada/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85/">عقارات جمعية التربية والتعليم <small>(9)</small></a></li><li><a href="for-sale/hurghada/al-ahyaa/">عقارات الأحياء <small>(8)</small></a></li><li><a href="for-sale/hurghada/magawish/">عقارات مجاويش <small>(5)</small></a></li><li><a href="for-sale/hurghada/al-kawthar/">عقارات الكوثر <small>(5)</small></a></li><li><a href="for-sale/hurghada/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9/">عقارات جمعية المحافظة <small>(4)</small></a></li><li><a href="for-sale/hurghada/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%81%D9%89/">عقارات جمعية المصطفى <small>(3)</small></a></li><li><a href="for-sale/new-qena/">عقارات قنا الجديدة <small>(14)</small></a></li><li><a href="for-sale/new-qena/%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%D8%A9/">عقارات المرحلة السابعة <small>(8)</small></a></li><li><a href="for-sale/new-qena/%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%D8%A9/">عقارات المرحلة الثامنة <small>(3)</small></a></li><li><a href="for-sale/tiba/">عقارات طيبة <small>(1)</small></a></li></ul></nav>
+<footer class="band"><b data-name></b><p>الأسعار والبيانات كما وردت في الإعلانات. راجع المستندات وعاين العقار قبل أي اتفاق.</p><p><a href="sell/">عندك عقار للبيع؟ اعرضه مجاناً</a></p></footer>
+<script src="assets/config.js"></script><script src="assets/search.js"></script><script src="assets/common.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

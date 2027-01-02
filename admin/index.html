@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<form id="login" class="login" hidden>
+  <h1>لوحة التحكم</h1>
+  <label>اسم المستخدم<input id="user" type="text" autocomplete="username" required></label>
+  <label>كلمة المرور<input id="pass" type="password" autocomplete="current-password" required></label>
+  <label class="check"><input type="checkbox" id="remember"> ابقني مسجلاً 30 يوماً على هذا الجهاز</label>
+  <button class="btn">دخول</button><p class="note" id="loginMsg" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header class="head"><b id="who"></b><nav id="nav"></nav>
+    <div class="tools"><button class="btn sm" id="runBtn">البحث العادي</button><button class="btn ghost sm" id="syncBtn">مزامنة</button><a href="../" target="_blank">الموقع</a><button class="link" id="logout">خروج</button></div></header>
+  <div id="progress" class="progress" hidden><div class="ptext"><b id="ptitle"></b><span id="pinfo"></span></div><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم التحديث"><i id="pfill"></i></div></div>
+  <div id="jobs"></div>
+  <main id="view"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="../assets/config.js"></script><script src="../assets/search.js"></script><script src="../assets/common.js"></script><script src="admin.js"></script>
+</body>
+</html>
